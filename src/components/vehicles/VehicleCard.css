@@ -1,0 +1,289 @@
+/* ═══════════════════════════════════════════════
+   VEHICLE CARD — Hax-ISA
+   ═══════════════════════════════════════════════ */
+
+/* ── Carte grille ── */
+.vehicle-card {
+  background: var(--color-dark);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+  display: flex;
+  flex-direction: column;
+}
+
+.vehicle-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-gold-dark);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.55), 0 0 0 1px rgba(200,168,75,0.08);
+}
+
+/* Image */
+.vehicle-card__img {
+  position: relative;
+  height: 210px;
+  background: var(--color-dark-mid);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.vehicle-card__img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.6) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.vehicle-card__badges {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  z-index: 2;
+}
+
+.vehicle-card__km {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-cream);
+  z-index: 2;
+}
+
+.vehicle-card__spotlight {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background: var(--color-gold);
+  color: var(--color-black);
+  font-size: 0.7rem;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Boutons d'action au survol */
+.vehicle-card__actions {
+  position: absolute;
+  bottom: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  gap: var(--space-2);
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.vehicle-card:hover .vehicle-card__actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vehicle-card__action-btn {
+  width: 34px;
+  height: 34px;
+  background: rgba(10,10,10,0.85);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: var(--radius-sm);
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-base), border-color var(--transition-base);
+  backdrop-filter: blur(6px);
+}
+
+.vehicle-card__action-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-black);
+  border-color: var(--color-gold);
+}
+
+/* Corps */
+.vehicle-card__body {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.vehicle-card__brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.vehicle-card__brand {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.vehicle-card__year {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  color: var(--color-gray-600);
+  letter-spacing: 0.06em;
+}
+
+.vehicle-card__model {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-cream);
+  line-height: 1.2;
+}
+
+/* Spécifications */
+.vehicle-card__specs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.vehicle-card__spec {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs);
+  color: var(--color-gray-400);
+  font-family: var(--font-condensed);
+}
+
+.vehicle-card__spec svg {
+  color: var(--color-gray-600);
+  flex-shrink: 0;
+}
+
+.dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-gray-600);
+  flex-shrink: 0;
+}
+
+/* Footer prix */
+.vehicle-card__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+}
+
+.vehicle-card__price {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+.vehicle-card__monthly {
+  font-size: var(--text-xs);
+  color: var(--color-gray-600);
+  margin-top: 3px;
+  font-family: var(--font-condensed);
+}
+
+.vehicle-card__monthly strong {
+  color: var(--color-gray-400);
+}
+
+.vehicle-card__arrow {
+  color: var(--color-gray-600);
+  transition: color var(--transition-base), transform var(--transition-base);
+  flex-shrink: 0;
+}
+
+.vehicle-card:hover .vehicle-card__arrow {
+  color: var(--color-gold);
+  transform: translateX(4px);
+}
+
+/* ── Vue liste ── */
+.vehicle-card--list {
+  flex-direction: row;
+  height: 160px;
+  border-radius: var(--radius-md);
+}
+
+.vehicle-card--list:hover {
+  transform: translateX(4px);
+}
+
+.vehicle-card__list-img {
+  width: 240px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.vehicle-card__list-body {
+  flex: 1;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.vehicle-card__list-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.vehicle-card__list-price {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.vehicle-card__list-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .vehicle-card--list {
+    flex-direction: column;
+    height: auto;
+  }
+  .vehicle-card__list-img {
+    width: 100%;
+    height: 180px;
+  }
+  .vehicle-card__list-top {
+    flex-direction: column;
+  }
+  .vehicle-card__list-price {
+    text-align: left;
+  }
+}

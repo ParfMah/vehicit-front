@@ -1,0 +1,109 @@
+/* ═══════════════════════════════════════════════════════════
+   DESIGN TOKENS — Hax-ISA
+   Palette luxe automobile : noir profond + or ancien + blanc cassé
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Couleurs primaires ── */
+  --color-black:        #0A0A0A;
+  --color-black-soft:   #111111;
+  --color-dark:         #1A1A1A;
+  --color-dark-mid:     #222222;
+  --color-dark-light:   #2E2E2E;
+  --color-border:       #333333;
+
+  /* ── Or (accent signature) ── */
+  --color-gold:         #C8A84B;
+  --color-gold-light:   #E2C97E;
+  --color-gold-dark:    #9A7A30;
+  --color-gold-muted:   rgba(200, 168, 75, 0.15);
+
+  /* ── Blancs et neutres ── */
+  --color-white:        #FFFFFF;
+  --color-cream:        #F5F0E8;
+  --color-gray-100:     #E8E4DC;
+  --color-gray-200:     #C8C4BC;
+  --color-gray-400:     #888480;
+  --color-gray-600:     #555250;
+
+  /* ── États fonctionnels ── */
+  --color-success:      #2E7D52;
+  --color-success-bg:   rgba(46, 125, 82, 0.12);
+  --color-error:        #C0392B;
+  --color-error-bg:     rgba(192, 57, 43, 0.12);
+  --color-warning:      #D4890A;
+  --color-warning-bg:   rgba(212, 137, 10, 0.12);
+  --color-info:         #2471A3;
+  --color-info-bg:      rgba(36, 113, 163, 0.12);
+
+  /* ── Typographie ── */
+  --font-display:       'Bebas Neue', sans-serif;       /* Titres impact */
+  --font-condensed:     'Barlow Condensed', sans-serif; /* Sous-titres */
+  --font-body:          'Barlow', sans-serif;           /* Corps de texte */
+
+  --text-xs:    0.75rem;   /* 12px */
+  --text-sm:    0.875rem;  /* 14px */
+  --text-base:  1rem;      /* 16px */
+  --text-lg:    1.125rem;  /* 18px */
+  --text-xl:    1.25rem;   /* 20px */
+  --text-2xl:   1.5rem;    /* 24px */
+  --text-3xl:   1.875rem;  /* 30px */
+  --text-4xl:   2.25rem;   /* 36px */
+  --text-5xl:   3rem;      /* 48px */
+  --text-6xl:   4rem;      /* 64px */
+  --text-7xl:   5rem;      /* 80px */
+  --text-8xl:   6.5rem;    /* 104px */
+
+  /* ── Espacements ── */
+  --space-1:   0.25rem;
+  --space-2:   0.5rem;
+  --space-3:   0.75rem;
+  --space-4:   1rem;
+  --space-5:   1.25rem;
+  --space-6:   1.5rem;
+  --space-8:   2rem;
+  --space-10:  2.5rem;
+  --space-12:  3rem;
+  --space-16:  4rem;
+  --space-20:  5rem;
+  --space-24:  6rem;
+  --space-32:  8rem;
+
+  /* ── Largeurs de layout ── */
+  --container-sm:  640px;
+  --container-md:  768px;
+  --container-lg:  1024px;
+  --container-xl:  1280px;
+  --container-2xl: 1440px;
+
+  /* ── Bordures ── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* ── Ombres ── */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:   0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:   0 8px 24px rgba(0,0,0,0.6);
+  --shadow-xl:   0 16px 48px rgba(0,0,0,0.7);
+  --shadow-gold: 0 0 20px rgba(200,168,75,0.25);
+
+  /* ── Transitions ── */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+  --transition-slower: 600ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Z-index ── */
+  --z-base:    1;
+  --z-above:   10;
+  --z-modal:   100;
+  --z-nav:     200;
+  --z-toast:   300;
+  --z-overlay: 999;
+
+  /* ── Navbar height (utilisé pour offset du scroll) ── */
+  --navbar-height: 72px;
+}

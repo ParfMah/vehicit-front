@@ -1,0 +1,291 @@
+/* ═══════════════════════════════════════════════
+   NAVBAR — Hax-ISA
+   ═══════════════════════════════════════════════ */
+
+/* ── Base ── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  height: var(--navbar-height);
+  transition: background var(--transition-base), backdrop-filter var(--transition-base),
+              border-color var(--transition-base), box-shadow var(--transition-base);
+  border-bottom: 1px solid transparent;
+}
+
+/* Navbar transparente en haut de page */
+.navbar:not(.navbar--scrolled) {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.9) 0%,
+    rgba(10, 10, 10, 0.4) 100%
+  );
+}
+
+/* Navbar opaque après scroll */
+.navbar--scrolled {
+  background: rgba(10, 10, 10, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Inner container ── */
+.navbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* ── Logo ── */
+.navbar__logo {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  text-decoration: none;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.navbar__logo-hax {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--color-gold);
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.navbar__logo-separator {
+  color: var(--color-gray-600);
+  font-size: 1.2rem;
+  margin: 0 2px;
+}
+
+.navbar__logo-isa {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--color-cream);
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.navbar__logo-tag {
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  font-family: var(--font-condensed);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gray-400);
+  white-space: nowrap;
+}
+
+/* ── Liens de navigation (desktop) ── */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.navbar__link {
+  position: relative;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-condensed);
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gray-200);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.navbar__link:hover {
+  color: var(--color-cream);
+}
+
+.navbar__link--active {
+  color: var(--color-gold) !important;
+}
+
+/* Soulignement animé */
+.navbar__link-underline {
+  position: absolute;
+  bottom: 0;
+  left: var(--space-3);
+  right: var(--space-3);
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.navbar__link:hover .navbar__link-underline,
+.navbar__link--active .navbar__link-underline {
+  transform: scaleX(1);
+}
+
+/* ── Actions desktop ── */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: var(--space-4);
+  flex-shrink: 0;
+}
+
+/* ── Burger (mobile) ── */
+.navbar__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: auto;
+}
+
+.navbar__burger span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--color-cream);
+  border-radius: 2px;
+  transition: all var(--transition-base);
+  transform-origin: center;
+}
+
+/* Animation burger → croix */
+.navbar__burger--open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.navbar__burger--open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.navbar__burger--open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ── Backdrop mobile ── */
+.navbar__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: calc(var(--z-nav) + 1);
+}
+
+/* ── Panneau menu mobile ── */
+.navbar__mobile {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 85vw);
+  background: var(--color-dark);
+  border-left: 1px solid var(--color-border);
+  z-index: calc(var(--z-nav) + 2);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.navbar__mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__mobile-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  color: var(--color-gray-400);
+  transition: color var(--transition-base), background var(--transition-base);
+}
+
+.navbar__mobile-close:hover {
+  color: var(--color-cream);
+  background: var(--color-dark-mid);
+}
+
+.navbar__mobile-nav {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.navbar__mobile-link {
+  display: block;
+  padding: var(--space-4) var(--space-4);
+  font-family: var(--font-condensed);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gray-200);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+  transition: color var(--transition-base), padding-left var(--transition-base);
+}
+
+.navbar__mobile-link:hover,
+.navbar__mobile-link--active {
+  color: var(--color-gold);
+  padding-left: var(--space-6);
+}
+
+.navbar__mobile-cta {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.navbar__mobile-info {
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.navbar__mobile-info p {
+  font-size: var(--text-sm);
+  color: var(--color-gray-600);
+  font-family: var(--font-condensed);
+  line-height: 1.8;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .navbar__links,
+  .navbar__actions {
+    display: none;
+  }
+
+  .navbar__burger {
+    display: flex;
+  }
+
+  .navbar__logo-tag {
+    display: none;
+  }
+}

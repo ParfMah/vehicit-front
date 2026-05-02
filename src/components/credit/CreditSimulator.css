@@ -1,0 +1,517 @@
+/* ═══════════════════════════════════════════════
+   CREDIT SIMULATOR — Hax-ISA
+   ═══════════════════════════════════════════════ */
+
+.credit-sim {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.credit-sim--empty {
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--color-gray-400);
+}
+
+/* ── Formulaire ── */
+.credit-sim__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Prix véhicule (lecture seule) */
+.credit-sim__vehicle-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-dark-mid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+}
+
+.credit-sim__vehicle-price-label {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gray-400);
+}
+
+.credit-sim__vehicle-price-value {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+/* Badge obligation apport */
+.credit-sim__required-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-gold-muted);
+  border: 1px solid rgba(200,168,75,0.25);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-gray-200);
+  line-height: 1.5;
+}
+
+.credit-sim__required-badge strong {
+  color: var(--color-gold);
+}
+
+/* ── Input numérique ── */
+.numeric-input {
+  display: flex;
+  align-items: center;
+  background: var(--color-dark-mid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.numeric-input:focus-within {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px var(--color-gold-muted);
+}
+
+.numeric-input--error {
+  border-color: var(--color-error);
+}
+
+.numeric-input--error:focus-within {
+  box-shadow: 0 0 0 3px var(--color-error-bg);
+}
+
+.numeric-input__prefix {
+  padding: 0 var(--space-3);
+  font-family: var(--font-condensed);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-gold);
+  border-right: 1px solid var(--color-border);
+  flex-shrink: 0;
+  line-height: 46px;
+}
+
+.numeric-input__field {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-lg);
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  color: var(--color-cream);
+  min-width: 0;
+}
+
+.numeric-input__field::placeholder {
+  color: var(--color-gray-600);
+}
+
+.numeric-input__btns {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.numeric-input__btns button {
+  width: 36px;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-base);
+  color: var(--color-gray-400);
+  cursor: pointer;
+  transition: background var(--transition-base), color var(--transition-base);
+  line-height: 1;
+}
+
+.numeric-input__btns button:first-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.numeric-input__btns button:hover {
+  background: var(--color-gold-muted);
+  color: var(--color-gold);
+}
+
+/* ── Raccourcis apport ── */
+.credit-sim__quick-down {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.quick-down-btn {
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-dark);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-gray-400);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.quick-down-btn:hover {
+  border-color: var(--color-gold-dark);
+  color: var(--color-cream);
+}
+
+.quick-down-btn--active {
+  background: var(--color-gold-muted);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+/* ── Barre financement ── */
+.financing-bar {
+  margin: var(--space-2) 0;
+}
+
+.financing-bar__track {
+  display: flex;
+  height: 8px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--color-dark-light);
+}
+
+.financing-bar__down {
+  background: var(--color-gold);
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+}
+
+.financing-bar__financed {
+  background: var(--color-info);
+  flex: 1;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+
+.financing-bar__legend {
+  display: flex;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.financing-bar__leg {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  color: var(--color-gray-400);
+}
+
+.financing-bar__leg span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.financing-bar__leg--down  span { background: var(--color-gold); }
+.financing-bar__leg--fin   span { background: var(--color-info); }
+
+/* ── Durée (grille boutons) ── */
+.duration-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+}
+
+.duration-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-1);
+  background: var(--color-dark-mid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  gap: 2px;
+}
+
+.duration-btn:hover {
+  border-color: var(--color-gold-dark);
+}
+
+.duration-btn--active {
+  background: var(--color-gold-muted);
+  border-color: var(--color-gold);
+}
+
+.duration-btn__months {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-cream);
+  line-height: 1;
+}
+
+.duration-btn--active .duration-btn__months {
+  color: var(--color-gold);
+}
+
+.duration-btn__label {
+  font-family: var(--font-condensed);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray-600);
+}
+
+/* ── Taux ── */
+.rate-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.rate-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3);
+  background: var(--color-dark-mid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  gap: 3px;
+}
+
+.rate-btn:hover {
+  border-color: var(--color-gold-dark);
+}
+
+.rate-btn--active {
+  background: var(--color-gold-muted);
+  border-color: var(--color-gold);
+}
+
+.rate-btn__pct {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-cream);
+  line-height: 1;
+}
+
+.rate-btn--active .rate-btn__pct {
+  color: var(--color-gold);
+}
+
+.rate-btn__label {
+  font-family: var(--font-condensed);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gray-600);
+}
+
+/* Hint taux */
+.form-hint {
+  font-size: var(--text-xs);
+  color: var(--color-gray-600);
+  font-style: italic;
+  margin-top: var(--space-2);
+}
+
+/* Erreur générale */
+.credit-sim__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-error-bg);
+  border: 1px solid rgba(192,57,43,0.3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-error);
+}
+
+/* ── Résultat ── */
+.credit-sim__result {
+  background: var(--color-dark);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+/* Mensualité principale */
+.credit-result__main {
+  background: linear-gradient(135deg, #141008 0%, #1a1408 100%);
+  padding: var(--space-8);
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.credit-result__main::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.credit-result__main-label {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-3);
+}
+
+.credit-result__main-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--color-cream);
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+.credit-result__main-currency {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xl);
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.credit-result__main-sub {
+  font-size: var(--text-sm);
+  color: var(--color-gray-400);
+}
+
+/* Détails */
+.credit-result__details {
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--color-border);
+}
+
+.credit-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-dark);
+}
+
+.credit-detail-row.highlight {
+  background: var(--color-gold-muted);
+}
+
+.credit-detail-row.bold .credit-detail-row__value {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-cream);
+}
+
+.credit-detail-row__label {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-gray-400);
+}
+
+.credit-detail-row__value {
+  font-family: var(--font-condensed);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-cream);
+}
+
+.credit-detail-row__value.warn {
+  color: var(--color-warning);
+}
+
+/* Disclaimer */
+.credit-result__disclaimer {
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--color-gray-600);
+  line-height: 1.6;
+  border-top: 1px solid var(--color-border);
+}
+
+/* CTA procéder */
+.credit-result__cta {
+  padding: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.credit-result__cta-note {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-gray-600);
+  margin-top: var(--space-3);
+}
+
+/* Placeholder vide */
+.credit-sim__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10);
+  text-align: center;
+  background: var(--color-dark);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-xl);
+  color: var(--color-gray-400);
+  font-size: var(--text-sm);
+}
+
+.credit-sim__placeholder-min {
+  font-size: var(--text-xs);
+  color: var(--color-gray-600);
+}
+
+.credit-sim__placeholder-min strong {
+  color: var(--color-gold-dark);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .duration-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .rate-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .credit-result__main {
+    padding: var(--space-6);
+  }
+  .credit-result__main-value {
+    font-size: 2.2rem;
+  }
+}

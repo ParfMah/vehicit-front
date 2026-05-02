@@ -1,0 +1,436 @@
+/* ═══════════════════════════════════════════════
+   CREDIT PAGE — Hax-ISA
+   ═══════════════════════════════════════════════ */
+
+.credit-page {
+  padding: var(--space-8) 0 var(--space-20);
+  min-height: 80vh;
+}
+
+/* ── Indicateur d'étapes ── */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-10);
+  gap: 0;
+  flex-wrap: wrap;
+  row-gap: var(--space-4);
+}
+
+.step-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+}
+
+.step-dot > span,
+.step-dot > svg {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-condensed);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+/* Surcharge pour l'élément wrapper */
+.step-dot > span:first-child {
+  /* Juste le numéro */
+}
+
+/* États */
+.step-dot--pending > span:first-child {
+  background: var(--color-dark-mid);
+  border: 2px solid var(--color-border);
+  color: var(--color-gray-600);
+}
+
+.step-dot--active > span:first-child {
+  background: var(--color-gold);
+  border: 2px solid var(--color-gold);
+  color: var(--color-black);
+  box-shadow: 0 0 16px rgba(200,168,75,0.4);
+}
+
+.step-dot--done > span:first-child,
+.step-dot--done > svg:first-child {
+  background: var(--color-success);
+  border: 2px solid var(--color-success);
+  color: white;
+}
+
+.step-dot__label {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray-400);
+  white-space: nowrap;
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.step-dot--active .step-dot__label { color: var(--color-gold); }
+.step-dot--done  .step-dot__label  { color: var(--color-success); }
+
+/* Connecteur entre étapes */
+.step-connector {
+  width: 80px;
+  height: 2px;
+  background: var(--color-border);
+  margin: 0 var(--space-2);
+  margin-bottom: var(--space-6);
+  flex-shrink: 0;
+  transition: background var(--transition-base);
+}
+
+.step-connector--done {
+  background: var(--color-success);
+}
+
+/* ── Layout principal ── */
+.credit-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-8);
+  align-items: flex-start;
+  margin-top: var(--space-4);
+}
+
+/* ── Colonne principale ── */
+.credit-main { min-width: 0; }
+
+.credit-step { }
+
+.credit-step__header {
+  margin-bottom: var(--space-8);
+}
+
+.credit-step__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--color-cream);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-3);
+}
+
+.credit-step__sub {
+  font-size: var(--text-base);
+  color: var(--color-gray-400);
+  line-height: 1.6;
+}
+
+.credit-step__actions {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ── Étape Vérifica ── */
+.verifica-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.verifica-section {
+  background: var(--color-dark);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.verifica-section__title {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-dark-mid);
+}
+
+.verifica-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.verifica-row:last-child { border-bottom: none; }
+
+.verifica-row.highlight { background: var(--color-gold-muted); }
+
+.verifica-row.bold strong {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-cream);
+}
+
+.verifica-row span {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-gray-400);
+}
+
+.verifica-row strong {
+  font-family: var(--font-condensed);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-cream);
+}
+
+/* Mensualité mise en avant */
+.verifica-monthly {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #141008 0%, #1a1408 100%);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.verifica-monthly::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.verifica-monthly__label {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-3);
+}
+
+.verifica-monthly__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--color-cream);
+  line-height: 1;
+  margin-bottom: var(--space-1);
+}
+
+.verifica-monthly__sub {
+  font-size: var(--text-sm);
+  color: var(--color-gray-400);
+}
+
+.verifica-disclaimer {
+  font-size: var(--text-xs);
+  color: var(--color-gray-600);
+  line-height: 1.6;
+  padding: var(--space-4);
+  background: var(--color-dark);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-2);
+}
+
+/* ── Sidebar ── */
+.credit-sidebar {
+  position: sticky;
+  top: calc(var(--navbar-height) + var(--space-6));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: calc(100vh - var(--navbar-height) - var(--space-12));
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.credit-sidebar::-webkit-scrollbar { display: none; }
+
+.credit-sidebar__card {
+  background: var(--color-dark);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.credit-sidebar__card-title {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-4);
+}
+
+/* Résumé véhicule */
+.vehicle-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.vehicle-summary__img {
+  height: 140px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-dark-mid);
+}
+
+.vehicle-summary__brand {
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: var(--space-2) 0 2px;
+}
+
+.vehicle-summary__model {
+  font-family: var(--font-condensed);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-cream);
+}
+
+.vehicle-summary__specs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-family: var(--font-condensed);
+  font-size: var(--text-xs);
+  color: var(--color-gray-400);
+  margin-top: var(--space-1);
+}
+
+.vehicle-summary__price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-2);
+}
+
+.vehicle-summary__price {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-gold);
+}
+
+.vehicle-summary__rate {
+  font-family: var(--font-condensed);
+  font-size: var(--text-sm);
+  color: var(--color-cream);
+  font-weight: 600;
+}
+
+/* Résumé simulation */
+.credit-sidebar__sim-summary {
+  border-color: var(--color-gold-dark);
+}
+
+.sim-summary-main {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.sim-summary-main span {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+.sim-summary-main small {
+  font-family: var(--font-condensed);
+  font-size: var(--text-sm);
+  color: var(--color-gray-400);
+}
+
+.sim-summary-rows { display: flex; flex-direction: column; gap: 1px; background: var(--color-border); }
+
+.sim-summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-dark-mid);
+  font-size: var(--text-sm);
+}
+
+.sim-summary-row.bold { background: var(--color-dark); }
+.sim-summary-row.bold strong { font-family: var(--font-condensed); font-weight: 700; color: var(--color-cream); }
+
+.sim-summary-row span { color: var(--color-gray-400); font-family: var(--font-condensed); font-size: var(--text-xs); text-transform: uppercase; }
+.sim-summary-row strong { color: var(--color-cream); font-size: var(--text-sm); }
+
+/* Avantages */
+.credit-advantages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.credit-advantage {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-gray-200);
+}
+
+/* Contact */
+.credit-sidebar__contact p {
+  font-size: var(--text-sm);
+  color: var(--color-gray-400);
+  line-height: 1.6;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1000px) {
+  .credit-layout {
+    grid-template-columns: 1fr;
+  }
+  .credit-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .verifica-grid {
+    grid-template-columns: 1fr;
+  }
+  .verifica-monthly {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .step-connector { width: 40px; }
+  .credit-step__actions { flex-direction: column; align-items: stretch; }
+  .step-indicator { gap: var(--space-1); }
+}

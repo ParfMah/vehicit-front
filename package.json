@@ -1,0 +1,38 @@
+{
+  "name": "hax-isa-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3000",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .js,.jsx"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0",
+    "axios": "^1.7.3",
+    "react-query": "^3.39.3",
+    "react-hook-form": "^7.52.2",
+    "framer-motion": "^11.3.19",
+    "react-slick": "^0.30.2",
+    "slick-carousel": "^1.8.1",
+    "react-toastify": "^10.0.5",
+    "react-select": "^5.8.0",
+    "react-range": "^1.8.14",
+    "react-number-format": "^5.4.2",
+    "react-lazy-load-image-component": "^1.6.2",
+    "react-helmet-async": "^2.0.5",
+    "date-fns": "^3.6.0",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.3.5",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.35.0",
+    "eslint-plugin-react-hooks": "^4.6.2"
+  }
+}
